@@ -6,11 +6,25 @@ on:
       - main
     tags:
       - '*'
+  pull_request:
   schedule:
     - cron: '0 0 * * *'
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@v7
+      -
+        name: Run tests
+        working-directory: tests
+        run: ./tests.sh
+
   multi:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       -
