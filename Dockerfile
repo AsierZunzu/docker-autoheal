@@ -1,4 +1,4 @@
-# syntax = docker/dockerfile:latest
+# syntax=docker/dockerfile:1
 
 ARG ALPINE_VERSION=3.24
 
