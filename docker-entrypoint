@@ -40,25 +40,17 @@ docker_curl() {
 
 # shellcheck disable=2039
 get_container_info() {
-  local label_filter
-  local running_filter
-  local url
+  local filters
 
-  # Set container selector
-  if [ "$AUTOHEAL_CONTAINER_LABEL" = "all" ]
-  then
-    label_filter=""
-  else
-    label_filter=",\"label\":\[\"${AUTOHEAL_CONTAINER_LABEL}=true\"\]"
-  fi
-  if [ "$AUTOHEAL_ONLY_MONITOR_RUNNING" = false ]
-  then
-    running_filter=""
-  else
-    running_filter=",\"status\":\[\"running\"\]"
-  fi
-  url="${HTTP_ENDPOINT}/containers/json?filters=\{\"health\":\[\"unhealthy\"\]${label_filter}${running_filter}\}"
-  docker_curl "$url"
+  # Build the Docker API filters as JSON, then let curl URL-encode them
+  filters=$(jq -nc \
+    --arg label "$AUTOHEAL_CONTAINER_LABEL" \
+    --arg only_running "$AUTOHEAL_ONLY_MONITOR_RUNNING" \
+    '{health: ["unhealthy"]}
+     + (if $label == "all" then {} else {label: ["\($label)=true"]} end)
+     + (if $only_running == "false" then {} else {status: ["running"]} end)')
+
+  docker_curl -G --data-urlencode "filters=${filters}" "${HTTP_ENDPOINT}/containers/json"
 }
 
 # shellcheck disable=2039
