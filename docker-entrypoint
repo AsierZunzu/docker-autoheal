@@ -151,6 +151,12 @@ then
       then
         echo "$DATE Container $CONTAINER_NAME (${CONTAINER_SHORT_ID}) found to be restarting - don't restart"
       else
+        case "$TIMEOUT" in
+          ''|*[!0-9]*)
+            echo "$DATE Container $CONTAINER_NAME (${CONTAINER_SHORT_ID}) has invalid autoheal.stop.timeout '$TIMEOUT' - using default ${AUTOHEAL_DEFAULT_STOP_TIMEOUT}s" >&2
+            TIMEOUT="$AUTOHEAL_DEFAULT_STOP_TIMEOUT"
+            ;;
+        esac
         echo "$DATE Container $CONTAINER_NAME (${CONTAINER_SHORT_ID}) found to be unhealthy - Restarting container now with ${TIMEOUT}s timeout"
         if ! restart_container "$CONTAINER_ID" "$TIMEOUT"
         then
