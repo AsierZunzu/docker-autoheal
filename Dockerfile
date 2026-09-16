@@ -1,8 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG ALPINE_VERSION=3.24
-
-FROM alpine:${ALPINE_VERSION}
+FROM alpine:3.24
 
 LABEL org.opencontainers.image.title="autoheal" \
       org.opencontainers.image.description="Monitor and restart unhealthy Docker containers" \
