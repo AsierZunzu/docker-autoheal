@@ -10,7 +10,7 @@ This container is a stand-in till there is native support for `--exit-on-unhealt
 - [`latest` (*Dockerfile*)](https://github.com/AsierZunzu/docker-autoheal/blob/main/Dockerfile) - Built daily
 
 
-![](https://img.shields.io/docker/pulls/asierzunzu/autoheal "Total docker pulls")
+![](https://img.shields.io/github/actions/workflow/status/AsierZunzu/docker-autoheal/github-build.yml "Build status")
 
 ## How to use
 
@@ -22,7 +22,7 @@ docker run -d \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -v /var/run/docker.sock:/var/run/docker.sock \
-    asierzunzu/autoheal
+    ghcr.io/asierzunzu/docker-autoheal
 ```
 #### TCP socket 
 ```bash
@@ -31,7 +31,7 @@ docker run -d \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcp://$HOST:$PORT \
-    asierzunzu/autoheal
+    ghcr.io/asierzunzu/docker-autoheal
 ```
 #### TCP with mTLS (HTTPS)
 ```bash
@@ -41,7 +41,7 @@ docker run -d \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcps://$HOST:2376 \
     -v /path/to/certs/:/certs/:ro \
-    asierzunzu/autoheal
+    ghcr.io/asierzunzu/docker-autoheal
 ```
 The certificates and keys need these names and resides under /certs inside the container:
 * ca.pem
@@ -81,7 +81,7 @@ services:
       replicas: 1
     environment:
       AUTOHEAL_CONTAINER_LABEL: autoheal-app
-    image: asierzunzu/autoheal:latest
+    image: ghcr.io/asierzunzu/docker-autoheal:latest
     network_mode: none
     restart: always
     volumes:
