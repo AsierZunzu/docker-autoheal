@@ -96,8 +96,10 @@ services:
 ```
 
 #### Optional Container Labels
-|`autoheal.stop.timeout=20`            |Per containers override for stop timeout seconds during restart|
+|Label                                 |Description|
 | --- | --- |
+|`autoheal.stop.timeout=20`            |Per containers override for stop timeout seconds during restart|
+|`autoheal=False`                      |Never restart this container, even if it matches `AUTOHEAL_CONTAINER_LABEL` (e.g. with `all`). The label name is always `autoheal` and the value must be exactly `False`|
 
 ## Environment Defaults
 |Variable                              |Description|
@@ -110,6 +112,9 @@ services:
 |`DOCKER_SOCK=/var/run/docker.sock`    |Unix socket for curl requests to Docker API|
 |`CURL_TIMEOUT=30`                     |--max-time seconds for curl requests to Docker API|
 |`WEBHOOK_URL=""`                      |post message to the webhook if a container was restarted (or restart failed)|
+|`WEBHOOK_JSON_KEY=content`            |JSON key holding the message in the webhook payload, e.g. `{"content": "..."}` (Discord). Use `text` for Slack|
+|`APPRISE_URL=""`                      |post message to an [Apprise API](https://github.com/caronc/apprise-api) endpoint (e.g. `http://apprise:8000/notify/<key>`) if a container was restarted (or restart failed)|
+|`POST_RESTART_SCRIPT=""`              |script run in the background after each restart attempt, called with the container name, short ID, state and stop timeout as arguments|
 
 ## Testing (building locally)
 ```bash
