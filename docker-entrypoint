@@ -75,19 +75,30 @@ restart_container() {
   docker_curl -f -X POST "${HTTP_ENDPOINT}/containers/${container_id}/restart?t=${timeout}"
 }
 
+send_notification() {
+  local name="$1"
+  local url="$2"
+  local payload="$3"
+
+  if ! curl -fsS --max-time "${CURL_TIMEOUT}" -o /dev/null -X POST -H "Content-type: application/json" -d "$payload" "$url"
+  then
+    echo "$(date +%d-%m-%Y" "%H:%M:%S) Failed to send ${name} notification" >&2
+  fi
+}
+
 notify_webhook() {
   local text="$*"
 
   if [ -n "$WEBHOOK_URL" ]
   then
     # execute webhook requests as background process to prevent healer from blocking
-    curl -s -X POST -H "Content-type: application/json" -d "$(generate_webhook_payload "$text")"  "$WEBHOOK_URL"
+    send_notification "webhook" "$WEBHOOK_URL" "$(generate_webhook_payload "$text")"
   fi
 
   if [ -n "$APPRISE_URL" ]
   then
     # execute webhook requests as background process to prevent healer from blocking
-    curl -s -X POST -H "Content-type: application/json" -d "$(generate_apprise_payload "$text")"  "$APPRISE_URL"
+    send_notification "Apprise" "$APPRISE_URL" "$(generate_apprise_payload "$text")"
   fi
 }
 
