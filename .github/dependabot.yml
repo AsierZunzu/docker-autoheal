@@ -10,8 +10,10 @@ updates:
         patterns:
           - "*"
 
-  # Base image of the main autoheal image
+  # Alpine base images of the autoheal and test images
   - package-ecosystem: "docker"
-    directory: "/"
+    directories:
+      - "/"
+      - "/tests/watch-autoheal"
     schedule:
       interval: "weekly"
