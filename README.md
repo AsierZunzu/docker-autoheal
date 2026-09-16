@@ -31,7 +31,6 @@ docker run -d \
     --restart=always \
     -e AUTOHEAL_CONTAINER_LABEL=all \
     -e DOCKER_SOCK=tcp://$HOST:$PORT \
-    -v /path/to/certs/:/certs/:ro \
     willfarrell/autoheal
 ```
 #### TCP with mTLS (HTTPS)
@@ -39,13 +38,8 @@ docker run -d \
 docker run -d \
     --name autoheal \
     --restart=always \
-    --tlscacert=/certs/ca.pem \
-    --tlscert=/certs/client-cert.pem \
-    --tlskey=/certs/client-key.pem \
     -e AUTOHEAL_CONTAINER_LABEL=all \
-    -e DOCKER_HOST=tcp://$HOST:2376 \
     -e DOCKER_SOCK=tcps://$HOST:2376 \
-    -e DOCKER_TLS_VERIFY=1 \
     -v /path/to/certs/:/certs/:ro \
     willfarrell/autoheal
 ```
