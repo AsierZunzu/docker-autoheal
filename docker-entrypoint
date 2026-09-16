@@ -76,18 +76,18 @@ restart_container() {
 }
 
 notify_webhook() {
-  local text="$@"
+  local text="$*"
 
   if [ -n "$WEBHOOK_URL" ]
   then
     # execute webhook requests as background process to prevent healer from blocking
-    curl -s -X POST -H "Content-type: application/json" -d "$(generate_webhook_payload $text)"  "$WEBHOOK_URL"
+    curl -s -X POST -H "Content-type: application/json" -d "$(generate_webhook_payload "$text")"  "$WEBHOOK_URL"
   fi
 
   if [ -n "$APPRISE_URL" ]
   then
     # execute webhook requests as background process to prevent healer from blocking
-    curl -s -X POST -H "Content-type: application/json" -d "$(generate_apprise_payload $text)"  "$APPRISE_URL"
+    curl -s -X POST -H "Content-type: application/json" -d "$(generate_apprise_payload "$text")"  "$APPRISE_URL"
   fi
 }
 
@@ -99,24 +99,12 @@ notify_post_restart_script() {
   fi
 }
 
-# https://towardsdatascience.com/proper-ways-to-pass-environment-variables-in-json-for-curl-post-f797d2698bf3
 generate_webhook_payload() {
-  local text="$@"
-  cat <<EOF
-{
-  "$WEBHOOK_JSON_KEY":"$text"
-}
-EOF
+  jq -n --arg key "$WEBHOOK_JSON_KEY" --arg text "$1" '{($key): $text}'
 }
 
 generate_apprise_payload() {
-  local text="$@"
-  cat <<EOF
-{
-  "title":"Autoheal",
-  "body":"$text"
-}
-EOF
+  jq -n --arg text "$1" '{title: "Autoheal", body: $text}'
 }
 
 # SIGTERM-handler
