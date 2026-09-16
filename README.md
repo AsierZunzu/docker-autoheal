@@ -60,7 +60,7 @@ docker run ... -v /etc/localtime:/etc/localtime:ro
 Choose one of the three alternatives:
 
 a) Apply the label `autoheal=true` to your container to have it watched;<br/>
-b) Set ENV `AUTOHEAL_CONTAINER_LABEL=all` to watch all running containers;<br/>
+b) Set ENV `AUTOHEAL_CONTAINER_LABEL=all` to watch all containers (including stopped and paused ones, unless `AUTOHEAL_ONLY_MONITOR_RUNNING=true`);<br/>
 c) Set ENV `AUTOHEAL_CONTAINER_LABEL` to existing container label that has the value `true`;<br/>
 
 > Note: You must apply `HEALTHCHECK` to your docker images first.<br/>
