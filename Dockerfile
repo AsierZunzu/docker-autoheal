@@ -4,6 +4,11 @@ ARG ALPINE_VERSION=3.24
 
 FROM alpine:${ALPINE_VERSION}
 
+LABEL org.opencontainers.image.title="autoheal" \
+      org.opencontainers.image.description="Monitor and restart unhealthy Docker containers" \
+      org.opencontainers.image.source="https://github.com/AsierZunzu/docker-autoheal" \
+      org.opencontainers.image.licenses="MIT"
+
 RUN apk add --no-cache curl jq
 
 ENV AUTOHEAL_CONTAINER_LABEL=autoheal \
