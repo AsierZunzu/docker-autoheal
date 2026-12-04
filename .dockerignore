@@ -1,5 +1,3 @@
-.github
-.gitignore
-.dockerignore
-Dockerfile
-tests
+# Allow-list: the image only needs docker-entrypoint (see Dockerfile COPY).
+*
+!docker-entrypoint
